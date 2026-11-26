@@ -149,7 +149,7 @@
             <b>IngressRoute로 외부 진입 통제</b>
             <ul>
                 <li>Chart 내 ingress 비활성화 → Traefik에서 라우팅</li>
-                <li>도메인 기반 접근: <code>gitea.mobile-rmtechs.com</code></li>
+                <li>도메인 기반 접근: <code>gitea.internal-dev.example.com</code></li>
             </ul>
         </div>
         <div class="card">
@@ -213,7 +213,7 @@
         spec:
         entryPoints: [ web, websecure ]
         routes:
-        - match: Host(`gitea.mobile-rmtechs.com`) && PathPrefix(`/`)
+        - match: Host(`gitea.internal-dev.example.com`) && PathPrefix(`/`)
         kind: Rule
         services:
         - name: gitea-http
@@ -271,9 +271,9 @@
         enabled: true
         ingress:
         hosts:
-        core: harbor.mobile-rmtechs.com
+        core: harbor.internal-dev.example.com
 
-        externalURL: https://harbor.mobile-rmtechs.com
+        externalURL: https://harbor.internal-dev.example.com
 
         persistence:
         enabled: true
@@ -336,7 +336,7 @@
     <div class="diagram">
         # Jenkins values (발췌)
         controller:
-        jenkinsUrl: https://jenkins.mobile-rmtechs.com
+        jenkinsUrl: https://jenkins.internal-dev.example.com
         serviceType: ClusterIP
 
         # Non-root
@@ -374,7 +374,7 @@
         - web
         - websecure
         routes:
-        - match: Host(`jenkins.mobile-rmtechs.com`) && PathPrefix(`/`)
+        - match: Host(`jenkins.internal-dev.example.com`) && PathPrefix(`/`)
         kind: Rule
         services:
         - name: jenkins
